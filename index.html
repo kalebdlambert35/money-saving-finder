@@ -1,436 +1,461 @@
+
 <!DOCTYPE html>
 
 <html lang="en">
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Money Saving Finder</title>
+<meta name="theme-color" content="#166534">
 
-  <style>
+<title>Money Saving Finder</title>
 
-    * {
+<style>
 
-      box-sizing: border-box;
+* {
 
-      margin: 0;
+  box-sizing: border-box;
 
-      padding: 0;
+  margin: 0;
 
-    }
+  padding: 0;
 
-    body {
+}
 
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+body {
 
-      background: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
-      color: #17202a;
+  background: #f5f7fa;
 
-      min-height: 100vh;
+  color: #17202a;
 
-    }
+}
 
-    header {
+header {
 
-      background: linear-gradient(135deg, #166534, #22c55e);
+  background: linear-gradient(135deg, #166534, #22c55e);
 
-      color: white;
+  color: white;
 
-      padding: 28px 18px 32px;
+  padding: 25px 16px 30px;
 
-      border-radius: 0 0 28px 28px;
+  border-radius: 0 0 28px 28px;
 
-    }
+}
 
-    .top {
+.container {
 
-      max-width: 900px;
+  max-width: 900px;
 
-      margin: auto;
+  margin: auto;
 
-    }
+}
 
-    .logo {
+.logo {
 
-      font-size: 25px;
+  font-size: 25px;
 
-      font-weight: 800;
+  font-weight: 800;
 
-      margin-bottom: 7px;
+}
 
-    }
+.tagline {
 
-    .tagline {
+  margin-top: 6px;
 
-      font-size: 14px;
+  opacity: .9;
 
-      opacity: .9;
+  font-size: 14px;
 
-      margin-bottom: 22px;
+}
 
-    }
+.search-box {
 
-    .search {
+  display: flex;
 
-      display: flex;
+  background: white;
 
-      background: white;
+  margin-top: 22px;
 
-      border-radius: 15px;
+  border-radius: 15px;
 
-      padding: 5px;
+  padding: 5px;
 
-      box-shadow: 0 5px 18px rgba(0,0,0,.15);
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
 
-    }
+}
 
-    .search input {
+.search-box input {
 
-      flex: 1;
+  flex: 1;
 
-      border: none;
+  min-width: 0;
 
-      outline: none;
+  border: 0;
 
-      padding: 13px;
+  outline: 0;
 
-      font-size: 16px;
+  padding: 13px;
 
-      min-width: 0;
+  font-size: 16px;
 
-    }
+}
 
-    .search button {
+.search-box button {
 
-      border: none;
+  border: 0;
 
-      background: #16a34a;
+  border-radius: 11px;
 
-      color: white;
+  background: #15803d;
 
-      border-radius: 11px;
+  color: white;
 
-      padding: 0 18px;
+  font-weight: 700;
 
-      font-weight: 700;
+  padding: 0 18px;
 
-      cursor: pointer;
+  cursor: pointer;
 
-    }
+}
 
-    main {
+main {
 
-      max-width: 900px;
+  padding: 22px 16px 50px;
 
-      margin: auto;
+}
 
-      padding: 22px 16px 50px;
+.section-title {
 
-    }
+  font-size: 20px;
 
-    .section-title {
+  font-weight: 800;
 
-      font-size: 20px;
+  margin: 10px 0 14px;
 
-      font-weight: 800;
+}
 
-      margin: 8px 0 14px;
+.categories {
 
-    }
+  display: flex;
 
-    .categories {
+  gap: 8px;
 
-      display: flex;
+  overflow-x: auto;
 
-      gap: 9px;
+  padding-bottom: 8px;
 
-      overflow-x: auto;
+}
 
-      padding-bottom: 8px;
+.category {
 
-      margin-bottom: 25px;
+  flex-shrink: 0;
 
-    }
+  border: 1px solid #dbe3ea;
 
-    .category {
+  background: white;
 
-      flex-shrink: 0;
+  color: #334155;
 
-      background: white;
+  border-radius: 20px;
 
-      border: 1px solid #e2e8f0;
+  padding: 10px 14px;
 
-      padding: 10px 14px;
+  font-weight: 600;
 
-      border-radius: 20px;
+  cursor: pointer;
 
-      cursor: pointer;
+}
 
-      font-weight: 600;
+.category.active {
 
-      color: #334155;
+  background: #dcfce7;
 
-    }
+  border-color: #86efac;
 
-    .category.active,
+  color: #166534;
 
-    .category:hover {
+}
 
-      background: #dcfce7;
+.hero {
 
-      border-color: #86efac;
+  background: white;
 
-      color: #166534;
+  border-radius: 18px;
 
-    }
+  padding: 20px;
 
-    .results {
+  margin-top: 24px;
 
-      display: grid;
+  border: 1px solid #e5e7eb;
 
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
 
-      gap: 15px;
+.hero h2 {
 
-    }
+  font-size: 21px;
 
-    .card {
+  margin-bottom: 8px;
 
-      background: white;
+}
 
-      border-radius: 18px;
+.hero p {
 
-      padding: 17px;
+  color: #64748b;
 
-      border: 1px solid #e5e7eb;
+  line-height: 1.5;
 
-      box-shadow: 0 3px 12px rgba(15,23,42,.05);
+  font-size: 14px;
 
-    }
+}
 
-    .emoji {
+.results {
 
-      font-size: 42px;
+  display: grid;
 
-      background: #f1f5f9;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
 
-      border-radius: 14px;
+  gap: 15px;
 
-      width: 72px;
+  margin-top: 18px;
 
-      height: 72px;
+}
 
-      display: flex;
+.card {
 
-      align-items: center;
+  background: white;
 
-      justify-content: center;
+  border-radius: 18px;
 
-      margin-bottom: 13px;
+  padding: 17px;
 
-    }
+  border: 1px solid #e5e7eb;
 
-    .card h3 {
+  box-shadow: 0 3px 12px rgba(15,23,42,.05);
 
-      font-size: 18px;
+}
 
-      margin-bottom: 7px;
+.product-icon {
 
-    }
+  width: 65px;
 
-    .category-label {
+  height: 65px;
 
-      font-size: 12px;
+  display: flex;
 
-      color: #64748b;
+  align-items: center;
 
-      margin-bottom: 13px;
+  justify-content: center;
 
-    }
+  background: #f1f5f9;
 
-    .prices {
+  border-radius: 15px;
 
-      display: grid;
+  font-size: 34px;
 
-      gap: 7px;
+  margin-bottom: 13px;
 
-      margin-bottom: 13px;
+}
 
-    }
+.card h3 {
 
-    .price-row {
+  font-size: 18px;
 
-      display: flex;
+  margin-bottom: 6px;
 
-      justify-content: space-between;
+}
 
-      background: #f8fafc;
+.card p {
 
-      padding: 9px 10px;
+  color: #64748b;
 
-      border-radius: 9px;
+  font-size: 13px;
 
-      font-size: 13px;
+  line-height: 1.45;
 
-    }
+  margin-bottom: 15px;
 
-    .price {
+}
 
-      font-weight: 800;
+.store-list {
 
-    }
+  display: grid;
 
-    .best {
+  gap: 8px;
 
-      color: #15803d;
+}
 
-    }
+.store {
 
-    .saving {
+  display: flex;
 
-      background: #dcfce7;
+  align-items: center;
 
-      color: #166534;
+  justify-content: space-between;
 
-      padding: 9px 10px;
+  padding: 11px;
 
-      border-radius: 9px;
+  background: #f8fafc;
 
-      font-size: 13px;
+  border-radius: 10px;
 
-      font-weight: 700;
+  gap: 8px;
 
-      margin-bottom: 13px;
+}
 
-    }
+.store-name {
 
-    .actions {
+  font-weight: 700;
 
-      display: flex;
+  font-size: 14px;
 
-      gap: 8px;
+}
 
-    }
+.store-button {
 
-    .actions button {
+  text-decoration: none;
 
-      flex: 1;
+  background: #166534;
 
-      padding: 11px;
+  color: white;
 
-      border-radius: 10px;
+  border-radius: 8px;
 
-      border: none;
+  padding: 8px 11px;
 
-      font-weight: 700;
+  font-size: 12px;
 
-      cursor: pointer;
+  font-weight: 700;
 
-    }
+  white-space: nowrap;
 
-    .compare {
+}
 
-      background: #166534;
+.store-button:hover {
 
-      color: white;
+  background: #14532d;
 
-    }
+}
 
-    .favorite {
+.tip {
 
-      background: #f1f5f9;
+  margin-top: 15px;
 
-      color: #334155;
+  padding: 11px;
 
-    }
+  background: #dcfce7;
 
-    .empty {
+  color: #166534;
 
-      text-align: center;
+  border-radius: 10px;
 
-      background: white;
+  font-size: 13px;
 
-      padding: 35px 20px;
+  font-weight: 600;
 
-      border-radius: 18px;
+}
 
-      color: #64748b;
+.empty {
 
-      grid-column: 1 / -1;
+  background: white;
 
-    }
+  border-radius: 18px;
 
-    .info {
+  padding: 35px 20px;
 
-      margin-top: 28px;
+  text-align: center;
 
-      background: white;
+  grid-column: 1 / -1;
 
-      border-radius: 18px;
+}
 
-      padding: 20px;
+.empty-icon {
 
-      border: 1px solid #e5e7eb;
+  font-size: 42px;
 
-    }
+  margin-bottom: 10px;
 
-    .info h2 {
+}
 
-      margin-bottom: 9px;
+.empty p {
 
-      font-size: 19px;
+  color: #64748b;
 
-    }
+  margin-top: 7px;
 
-    .info p {
+}
 
-      color: #64748b;
+.info {
 
-      line-height: 1.5;
+  margin-top: 25px;
 
-      font-size: 14px;
+  background: white;
 
-    }
+  border-radius: 18px;
 
-    footer {
+  padding: 20px;
 
-      text-align: center;
+  border: 1px solid #e5e7eb;
 
-      color: #94a3b8;
+}
 
-      font-size: 12px;
+.info h2 {
 
-      padding: 20px;
+  font-size: 19px;
 
-    }
+  margin-bottom: 8px;
 
-    @media (max-width: 500px) {
+}
 
-      header {
+.info p {
 
-        padding-top: 23px;
+  color: #64748b;
 
-      }
+  line-height: 1.5;
 
-      .logo {
+  font-size: 14px;
 
-        font-size: 22px;
+}
 
-      }
+footer {
 
-      .results {
+  text-align: center;
 
-        grid-template-columns: 1fr;
+  padding: 20px;
 
-      }
+  color: #94a3b8;
 
-    }
+  font-size: 12px;
 
-  </style>
+}
+
+@media(max-width:500px) {
+
+  .logo {
+
+    font-size: 22px;
+
+  }
+
+  .results {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .search-box button {
+
+    padding: 0 14px;
+
+  }
+
+}
+
+</style>
 
 </head>
 
@@ -438,17 +463,17 @@
 
 <header>
 
-  <div class="top">
+  <div class="container">
 
     <div class="logo">💰 Money Saving Finder</div>
 
     <div class="tagline">
 
-      Find better prices. Compare products. Keep more money.
+      Search once. Compare stores. Find ways to spend less.
 
     </div>
 
-    <div class="search">
+    <div class="search-box">
 
       <input
 
@@ -456,13 +481,17 @@
 
         type="search"
 
-        placeholder="Search products..."
+        placeholder="What are you shopping for?"
 
-        onkeydown="if(event.key==='Enter') searchProducts()"
+        onkeydown="if(event.key==='Enter') search()"
 
       >
 
-      <button onclick="searchProducts()">Search</button>
+      <button onclick="search()">
+
+        Search
+
+      </button>
 
     </div>
 
@@ -470,41 +499,109 @@
 
 </header>
 
-<main>
+<main class="container">
 
-  <div class="section-title">Browse Categories</div>
+  <div class="section-title">
 
-  <div class="categories">
-
-    <button class="category active" onclick="filterCategory('All', this)">All</button>
-
-    <button class="category" onclick="filterCategory('Electronics', this)">📱 Electronics</button>
-
-    <button class="category" onclick="filterCategory('Home', this)">🏠 Home</button>
-
-    <button class="category" onclick="filterCategory('Kitchen', this)">🍳 Kitchen</button>
-
-    <button class="category" onclick="filterCategory('Fitness', this)">🏋️ Fitness</button>
-
-    <button class="category" onclick="filterCategory('Clothing', this)">👕 Clothing</button>
+    Browse Categories
 
   </div>
 
-  <div class="section-title" id="resultsTitle">Popular Money-Saving Finds</div>
+  <div class="categories">
+
+    <button
+
+      class="category active"
+
+      onclick="categorySearch('All', this)">
+
+      All
+
+    </button>
+
+    <button
+
+      class="category"
+
+      onclick="categorySearch('Electronics', this)">
+
+      📱 Electronics
+
+    </button>
+
+    <button
+
+      class="category"
+
+      onclick="categorySearch('Home', this)">
+
+      🏠 Home
+
+    </button>
+
+    <button
+
+      class="category"
+
+      onclick="categorySearch('Kitchen', this)">
+
+      🍳 Kitchen
+
+    </button>
+
+    <button
+
+      class="category"
+
+      onclick="categorySearch('Fitness', this)">
+
+      🏋️ Fitness
+
+    </button>
+
+    <button
+
+      class="category"
+
+      onclick="categorySearch('Clothing', this)">
+
+      👕 Clothing
+
+    </button>
+
+  </div>
+
+  <div class="hero">
+
+    <h2 id="heading">
+
+      Find a better deal
+
+    </h2>
+
+    <p id="description">
+
+      Search for a product and we'll give you quick links to compare it
+
+      across major shopping sites.
+
+    </p>
+
+  </div>
 
   <div class="results" id="results"></div>
 
   <div class="info">
 
-    <h2>💡 How Money Saving Finder Works</h2>
+    <h2>💡 Smart Shopping Tip</h2>
 
     <p>
 
-      Search for a product and compare example prices from different stores.
+      Don't stop at the first price you see. Compare multiple stores,
 
-      We highlight the lower price so you can quickly see where you may be
+      check shipping costs, look for coupons, and check whether a sale
 
-      able to save money.
+      price is actually a good deal.
 
     </p>
 
@@ -520,45 +617,31 @@
 
 <script>
 
-const products = [
+let currentCategory = "All";
+
+const starterProducts = [
 
   {
 
-    name: "Wireless Bluetooth Earbuds",
+    name: "Wireless Earbuds",
+
+    icon: "🎧",
 
     category: "Electronics",
 
-    emoji: "🎧",
-
-    prices: [
-
-      ["Store A", 39.99],
-
-      ["Store B", 29.99],
-
-      ["Store C", 34.99]
-
-    ]
+    description: "Compare wireless earbuds and headphones."
 
   },
 
   {
 
-    name: "Portable Phone Charger",
+    name: "Phone Charger",
+
+    icon: "🔋",
 
     category: "Electronics",
 
-    emoji: "🔋",
-
-    prices: [
-
-      ["Store A", 24.99],
-
-      ["Store B", 18.99],
-
-      ["Store C", 21.49]
-
-    ]
+    description: "Find chargers, cables and power accessories."
 
   },
 
@@ -566,39 +649,23 @@ const products = [
 
     name: "Air Fryer",
 
+    icon: "🍟",
+
     category: "Kitchen",
 
-    emoji: "🍟",
-
-    prices: [
-
-      ["Store A", 89.99],
-
-      ["Store B", 69.99],
-
-      ["Store C", 79.99]
-
-    ]
+    description: "Compare air fryers and kitchen appliances."
 
   },
 
   {
 
-    name: "Non-Stick Cookware Set",
+    name: "Cookware Set",
+
+    icon: "🍳",
 
     category: "Kitchen",
 
-    emoji: "🍳",
-
-    prices: [
-
-      ["Store A", 119.99],
-
-      ["Store B", 84.99],
-
-      ["Store C", 99.99]
-
-    ]
+    description: "Compare pots, pans and cookware."
 
   },
 
@@ -606,59 +673,35 @@ const products = [
 
     name: "Robot Vacuum",
 
+    icon: "🤖",
+
     category: "Home",
 
-    emoji: "🤖",
-
-    prices: [
-
-      ["Store A", 249.99],
-
-      ["Store B", 199.99],
-
-      ["Store C", 229.99]
-
-    ]
+    description: "Compare robot vacuums and cleaning products."
 
   },
 
   {
 
-    name: "LED Floor Lamp",
+    name: "Floor Lamp",
+
+    icon: "💡",
 
     category: "Home",
 
-    emoji: "💡",
-
-    prices: [
-
-      ["Store A", 49.99],
-
-      ["Store B", 34.99],
-
-      ["Store C", 42.99]
-
-    ]
+    description: "Find lamps and home lighting."
 
   },
 
   {
 
-    name: "Adjustable Dumbbells",
+    name: "Dumbbells",
+
+    icon: "🏋️",
 
     category: "Fitness",
 
-    emoji: "🏋️",
-
-    prices: [
-
-      ["Store A", 149.99],
-
-      ["Store B", 119.99],
-
-      ["Store C", 134.99]
-
-    ]
+    description: "Compare weights and fitness equipment."
 
   },
 
@@ -666,173 +709,215 @@ const products = [
 
     name: "Running Shoes",
 
+    icon: "👟",
+
     category: "Clothing",
 
-    emoji: "👟",
-
-    prices: [
-
-      ["Store A", 89.99],
-
-      ["Store B", 64.99],
-
-      ["Store C", 74.99]
-
-    ]
+    description: "Compare running shoes and athletic footwear."
 
   }
 
 ];
 
-let currentCategory = "All";
+function encodeProduct(product) {
 
-function displayProducts(list) {
-
-  const container = document.getElementById("results");
-
-  if (list.length === 0) {
-
-    container.innerHTML = `
-
-      <div class="empty">
-
-        <div style="font-size:40px;">🔎</div>
-
-        <h3>No products found</h3>
-
-        <p>Try another search.</p>
-
-      </div>
-
-    `;
-
-    return;
-
-  }
-
-  container.innerHTML = list.map(product => {
-
-    const sorted = [...product.prices].sort((a,b) => a[1] - b[1]);
-
-    const cheapest = sorted[0][1];
-
-    const highest = Math.max(...product.prices.map(p => p[1]));
-
-    const savings = highest - cheapest;
-
-    return `
-
-      <div class="card">
-
-        <div class="emoji">${product.emoji}</div>
-
-        <h3>${product.name}</h3>
-
-        <div class="category-label">
-
-          ${product.category}
-
-        </div>
-
-        <div class="prices">
-
-          ${product.prices.map((p, index) => `
-
-            <div class="price-row">
-
-              <span>${p[0]}</span>
-
-              <span class="price ${p[1] === cheapest ? 'best' : ''}">
-
-                $${p[1].toFixed(2)}
-
-                ${p[1] === cheapest ? ' ✓' : ''}
-
-              </span>
-
-            </div>
-
-          `).join("")}
-
-        </div>
-
-        <div class="saving">
-
-          💵 Potential savings: $${savings.toFixed(2)}
-
-        </div>
-
-        <div class="actions">
-
-          <button class="compare" onclick="compareProduct('${product.name}')">
-
-            Compare
-
-          </button>
-
-          <button class="favorite" onclick="favoriteProduct(this)">
-
-            ♡ Save
-
-          </button>
-
-        </div>
-
-      </div>
-
-    `;
-
-  }).join("");
+  return encodeURIComponent(product);
 
 }
 
-function searchProducts() {
+function storeLinks(product) {
 
-  const search = document
+  const q = encodeProduct(product);
+
+  return [
+
+    {
+
+      name: "Google Shopping",
+
+      url: "https://www.google.com/search?tbm=shop&q=" + q
+
+    },
+
+    {
+
+      name: "Walmart",
+
+      url: "https://www.walmart.com/search?q=" + q
+
+    },
+
+    {
+
+      name: "Target",
+
+      url: "https://www.target.com/s?searchTerm=" + q
+
+    },
+
+    {
+
+      name: "Amazon",
+
+      url: "https://www.amazon.com/s?k=" + q
+
+    }
+
+  ];
+
+}
+
+function createCard(product) {
+
+  const links = storeLinks(product.name);
+
+  return `
+
+    <div class="card">
+
+      <div class="product-icon">
+
+        ${product.icon}
+
+      </div>
+
+      <h3>
+
+        ${escapeHtml(product.name)}
+
+      </h3>
+
+      <p>
+
+        ${escapeHtml(product.description)}
+
+      </p>
+
+      <div class="store-list">
+
+        ${links.map(store => `
+
+          <div class="store">
+
+            <span class="store-name">
+
+              ${store.name}
+
+            </span>
+
+            <a
+
+              class="store-button"
+
+              href="${store.url}"
+
+              target="_blank"
+
+              rel="noopener noreferrer">
+
+              Compare →
+
+            </a>
+
+          </div>
+
+        `).join("")}
+
+      </div>
+
+      <div class="tip">
+
+        💰 Compare shipping and coupons before buying.
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+function displayStarterProducts() {
+
+  const results = document.getElementById("results");
+
+  results.innerHTML = starterProducts
+
+    .map(createCard)
+
+    .join("");
+
+}
+
+function search() {
+
+  const input = document
 
     .getElementById("searchInput")
 
     .value
 
-    .toLowerCase()
-
     .trim();
 
-  let filtered = products;
+  if (!input) {
 
-  if (currentCategory !== "All") {
+    document.getElementById("heading").textContent =
 
-    filtered = filtered.filter(
+      "Find a better deal";
 
-      p => p.category === currentCategory
+    document.getElementById("description").textContent =
 
-    );
+      "Search for a product and we'll give you quick links to compare it across major shopping sites.";
 
-  }
+    displayStarterProducts();
 
-  if (search) {
-
-    filtered = filtered.filter(
-
-      p =>
-
-        p.name.toLowerCase().includes(search) ||
-
-        p.category.toLowerCase().includes(search)
-
-    );
+    return;
 
   }
 
-  document.getElementById("resultsTitle").textContent =
+  document.getElementById("heading").textContent =
 
-    search ? `Search Results for "${search}"` : "Popular Money-Saving Finds";
+    "Shopping results for \"" + input + "\"";
 
-  displayProducts(filtered);
+  document.getElementById("description").textContent =
+
+    "Compare this product across multiple shopping sites.";
+
+  currentCategory = "All";
+
+  document.querySelectorAll(".category").forEach(button => {
+
+    button.classList.remove("active");
+
+  });
+
+  document
+
+    .querySelector(".category")
+
+    .classList.add("active");
+
+  const customProduct = {
+
+    name: input,
+
+    icon: getIcon(input),
+
+    category: "Shopping",
+
+    description:
+
+      "Compare prices and shopping options for " + input + "."
+
+  };
+
+  document.getElementById("results").innerHTML =
+
+    createCard(customProduct);
 
 }
 
-function filterCategory(category, button) {
+function categorySearch(category, button) {
 
   currentCategory = category;
 
@@ -844,52 +929,127 @@ function filterCategory(category, button) {
 
   button.classList.add("active");
 
-  searchProducts();
+  if (category === "All") {
 
-}
+    displayStarterProducts();
 
-function compareProduct(name) {
+    document.getElementById("heading").textContent =
 
-  const product = products.find(p => p.name === name);
+      "Find a better deal";
 
-  const cheapest = [...product.prices]
-
-    .sort((a,b) => a[1] - b[1])[0];
-
-  alert(
-
-    product.name +
-
-    "\\n\\nBest example price: " +
-
-    cheapest[0] +
-
-    " — $" +
-
-    cheapest[1].toFixed(2)
-
-  );
-
-}
-
-function favoriteProduct(button) {
-
-  if (button.textContent.includes("♡")) {
-
-    button.textContent = "♥ Saved";
-
-  } else {
-
-    button.textContent = "♡ Save";
+    return;
 
   }
 
+  const filtered = starterProducts.filter(
+
+    product => product.category === category
+
+  );
+
+  document.getElementById("heading").textContent =
+
+    category + " deals";
+
+  document.getElementById("description").textContent =
+
+    "Compare popular " + category.toLowerCase() + " products.";
+
+  document.getElementById("results").innerHTML =
+
+    filtered.map(createCard).join("");
+
 }
 
-displayProducts(products);
+function getIcon(text) {
+
+  const value = text.toLowerCase();
+
+  if (
+
+    value.includes("phone") ||
+
+    value.includes("iphone") ||
+
+    value.includes("tablet")
+
+  ) return "📱";
+
+  if (
+
+    value.includes("headphone") ||
+
+    value.includes("earbud")
+
+  ) return "🎧";
+
+  if (
+
+    value.includes("shoe") ||
+
+    value.includes("shirt") ||
+
+    value.includes("jacket")
+
+  ) return "👟";
+
+  if (
+
+    value.includes("food") ||
+
+    value.includes("air fryer") ||
+
+    value.includes("kitchen")
+
+  ) return "🍳";
+
+  if (
+
+    value.includes("vacuum") ||
+
+    value.includes("furniture") ||
+
+    value.includes("home")
+
+  ) return "🏠";
+
+  if (
+
+    value.includes("dumbbell") ||
+
+    value.includes("gym") ||
+
+    value.includes("fitness")
+
+  ) return "🏋️";
+
+  if (
+
+    value.includes("computer") ||
+
+    value.includes("laptop")
+
+  ) return "💻";
+
+  return "🛍️";
+
+}
+
+function escapeHtml(text) {
+
+  const div = document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+
+}
+
+displayStarterProducts();
 
 </script>
 
 </body>
 
 </html>
+          
