@@ -4,43 +4,433 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Money Saving Finder</title>
+  <title>Money Saving Finder</title>
 
-<style>
+  <style>
 
-*{box-sizing:border-box}
+    * {
 
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fa;color:#17202a}
+      box-sizing: border-box;
 
-header{background:#1769aa;color:white;padding:28px 18px;text-align:center}
+      margin: 0;
 
-h1{margin:0 0 8px;font-size:30px}
+      padding: 0;
 
-header p{margin:0;font-size:16px}
+    }
 
-.container{max-width:700px;margin:auto;padding:18px}
+    body {
 
-.search{display:flex;gap:8px;margin:10px 0 20px}
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 
-input{flex:1;padding:15px;border:1px solid #ccd3da;border-radius:10px;font-size:16px}
+      background: #f5f7fa;
 
-button{border:0;border-radius:10px;padding:14px 18px;background:#1769aa;color:white;font-size:16px;font-weight:bold}
+      color: #17202a;
 
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+      min-height: 100vh;
 
-.price{font-size:24px;font-weight:bold;margin:8px 0}
+    }
 
-.save{font-weight:bold}
+    header {
 
-.hidden{display:none}
+      background: linear-gradient(135deg, #166534, #22c55e);
 
-h2{margin-top:8px}
+      color: white;
 
-</style>
+      padding: 28px 18px 32px;
+
+      border-radius: 0 0 28px 28px;
+
+    }
+
+    .top {
+
+      max-width: 900px;
+
+      margin: auto;
+
+    }
+
+    .logo {
+
+      font-size: 25px;
+
+      font-weight: 800;
+
+      margin-bottom: 7px;
+
+    }
+
+    .tagline {
+
+      font-size: 14px;
+
+      opacity: .9;
+
+      margin-bottom: 22px;
+
+    }
+
+    .search {
+
+      display: flex;
+
+      background: white;
+
+      border-radius: 15px;
+
+      padding: 5px;
+
+      box-shadow: 0 5px 18px rgba(0,0,0,.15);
+
+    }
+
+    .search input {
+
+      flex: 1;
+
+      border: none;
+
+      outline: none;
+
+      padding: 13px;
+
+      font-size: 16px;
+
+      min-width: 0;
+
+    }
+
+    .search button {
+
+      border: none;
+
+      background: #16a34a;
+
+      color: white;
+
+      border-radius: 11px;
+
+      padding: 0 18px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+    }
+
+    main {
+
+      max-width: 900px;
+
+      margin: auto;
+
+      padding: 22px 16px 50px;
+
+    }
+
+    .section-title {
+
+      font-size: 20px;
+
+      font-weight: 800;
+
+      margin: 8px 0 14px;
+
+    }
+
+    .categories {
+
+      display: flex;
+
+      gap: 9px;
+
+      overflow-x: auto;
+
+      padding-bottom: 8px;
+
+      margin-bottom: 25px;
+
+    }
+
+    .category {
+
+      flex-shrink: 0;
+
+      background: white;
+
+      border: 1px solid #e2e8f0;
+
+      padding: 10px 14px;
+
+      border-radius: 20px;
+
+      cursor: pointer;
+
+      font-weight: 600;
+
+      color: #334155;
+
+    }
+
+    .category.active,
+
+    .category:hover {
+
+      background: #dcfce7;
+
+      border-color: #86efac;
+
+      color: #166534;
+
+    }
+
+    .results {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+      gap: 15px;
+
+    }
+
+    .card {
+
+      background: white;
+
+      border-radius: 18px;
+
+      padding: 17px;
+
+      border: 1px solid #e5e7eb;
+
+      box-shadow: 0 3px 12px rgba(15,23,42,.05);
+
+    }
+
+    .emoji {
+
+      font-size: 42px;
+
+      background: #f1f5f9;
+
+      border-radius: 14px;
+
+      width: 72px;
+
+      height: 72px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      margin-bottom: 13px;
+
+    }
+
+    .card h3 {
+
+      font-size: 18px;
+
+      margin-bottom: 7px;
+
+    }
+
+    .category-label {
+
+      font-size: 12px;
+
+      color: #64748b;
+
+      margin-bottom: 13px;
+
+    }
+
+    .prices {
+
+      display: grid;
+
+      gap: 7px;
+
+      margin-bottom: 13px;
+
+    }
+
+    .price-row {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      background: #f8fafc;
+
+      padding: 9px 10px;
+
+      border-radius: 9px;
+
+      font-size: 13px;
+
+    }
+
+    .price {
+
+      font-weight: 800;
+
+    }
+
+    .best {
+
+      color: #15803d;
+
+    }
+
+    .saving {
+
+      background: #dcfce7;
+
+      color: #166534;
+
+      padding: 9px 10px;
+
+      border-radius: 9px;
+
+      font-size: 13px;
+
+      font-weight: 700;
+
+      margin-bottom: 13px;
+
+    }
+
+    .actions {
+
+      display: flex;
+
+      gap: 8px;
+
+    }
+
+    .actions button {
+
+      flex: 1;
+
+      padding: 11px;
+
+      border-radius: 10px;
+
+      border: none;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+    }
+
+    .compare {
+
+      background: #166534;
+
+      color: white;
+
+    }
+
+    .favorite {
+
+      background: #f1f5f9;
+
+      color: #334155;
+
+    }
+
+    .empty {
+
+      text-align: center;
+
+      background: white;
+
+      padding: 35px 20px;
+
+      border-radius: 18px;
+
+      color: #64748b;
+
+      grid-column: 1 / -1;
+
+    }
+
+    .info {
+
+      margin-top: 28px;
+
+      background: white;
+
+      border-radius: 18px;
+
+      padding: 20px;
+
+      border: 1px solid #e5e7eb;
+
+    }
+
+    .info h2 {
+
+      margin-bottom: 9px;
+
+      font-size: 19px;
+
+    }
+
+    .info p {
+
+      color: #64748b;
+
+      line-height: 1.5;
+
+      font-size: 14px;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      color: #94a3b8;
+
+      font-size: 12px;
+
+      padding: 20px;
+
+    }
+
+    @media (max-width: 500px) {
+
+      header {
+
+        padding-top: 23px;
+
+      }
+
+      .logo {
+
+        font-size: 22px;
+
+      }
+
+      .results {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+  </style>
 
 </head>
 
@@ -48,4 +438,458 @@ h2{margin-top:8px}
 
 <header>
 
-<h1>💰 Money Saving Finder</
+  <div class="top">
+
+    <div class="logo">💰 Money Saving Finder</div>
+
+    <div class="tagline">
+
+      Find better prices. Compare products. Keep more money.
+
+    </div>
+
+    <div class="search">
+
+      <input
+
+        id="searchInput"
+
+        type="search"
+
+        placeholder="Search products..."
+
+        onkeydown="if(event.key==='Enter') searchProducts()"
+
+      >
+
+      <button onclick="searchProducts()">Search</button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main>
+
+  <div class="section-title">Browse Categories</div>
+
+  <div class="categories">
+
+    <button class="category active" onclick="filterCategory('All', this)">All</button>
+
+    <button class="category" onclick="filterCategory('Electronics', this)">📱 Electronics</button>
+
+    <button class="category" onclick="filterCategory('Home', this)">🏠 Home</button>
+
+    <button class="category" onclick="filterCategory('Kitchen', this)">🍳 Kitchen</button>
+
+    <button class="category" onclick="filterCategory('Fitness', this)">🏋️ Fitness</button>
+
+    <button class="category" onclick="filterCategory('Clothing', this)">👕 Clothing</button>
+
+  </div>
+
+  <div class="section-title" id="resultsTitle">Popular Money-Saving Finds</div>
+
+  <div class="results" id="results"></div>
+
+  <div class="info">
+
+    <h2>💡 How Money Saving Finder Works</h2>
+
+    <p>
+
+      Search for a product and compare example prices from different stores.
+
+      We highlight the lower price so you can quickly see where you may be
+
+      able to save money.
+
+    </p>
+
+  </div>
+
+</main>
+
+<footer>
+
+  Money Saving Finder • Compare before you buy
+
+</footer>
+
+<script>
+
+const products = [
+
+  {
+
+    name: "Wireless Bluetooth Earbuds",
+
+    category: "Electronics",
+
+    emoji: "🎧",
+
+    prices: [
+
+      ["Store A", 39.99],
+
+      ["Store B", 29.99],
+
+      ["Store C", 34.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "Portable Phone Charger",
+
+    category: "Electronics",
+
+    emoji: "🔋",
+
+    prices: [
+
+      ["Store A", 24.99],
+
+      ["Store B", 18.99],
+
+      ["Store C", 21.49]
+
+    ]
+
+  },
+
+  {
+
+    name: "Air Fryer",
+
+    category: "Kitchen",
+
+    emoji: "🍟",
+
+    prices: [
+
+      ["Store A", 89.99],
+
+      ["Store B", 69.99],
+
+      ["Store C", 79.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "Non-Stick Cookware Set",
+
+    category: "Kitchen",
+
+    emoji: "🍳",
+
+    prices: [
+
+      ["Store A", 119.99],
+
+      ["Store B", 84.99],
+
+      ["Store C", 99.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "Robot Vacuum",
+
+    category: "Home",
+
+    emoji: "🤖",
+
+    prices: [
+
+      ["Store A", 249.99],
+
+      ["Store B", 199.99],
+
+      ["Store C", 229.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "LED Floor Lamp",
+
+    category: "Home",
+
+    emoji: "💡",
+
+    prices: [
+
+      ["Store A", 49.99],
+
+      ["Store B", 34.99],
+
+      ["Store C", 42.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "Adjustable Dumbbells",
+
+    category: "Fitness",
+
+    emoji: "🏋️",
+
+    prices: [
+
+      ["Store A", 149.99],
+
+      ["Store B", 119.99],
+
+      ["Store C", 134.99]
+
+    ]
+
+  },
+
+  {
+
+    name: "Running Shoes",
+
+    category: "Clothing",
+
+    emoji: "👟",
+
+    prices: [
+
+      ["Store A", 89.99],
+
+      ["Store B", 64.99],
+
+      ["Store C", 74.99]
+
+    ]
+
+  }
+
+];
+
+let currentCategory = "All";
+
+function displayProducts(list) {
+
+  const container = document.getElementById("results");
+
+  if (list.length === 0) {
+
+    container.innerHTML = `
+
+      <div class="empty">
+
+        <div style="font-size:40px;">🔎</div>
+
+        <h3>No products found</h3>
+
+        <p>Try another search.</p>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+  container.innerHTML = list.map(product => {
+
+    const sorted = [...product.prices].sort((a,b) => a[1] - b[1]);
+
+    const cheapest = sorted[0][1];
+
+    const highest = Math.max(...product.prices.map(p => p[1]));
+
+    const savings = highest - cheapest;
+
+    return `
+
+      <div class="card">
+
+        <div class="emoji">${product.emoji}</div>
+
+        <h3>${product.name}</h3>
+
+        <div class="category-label">
+
+          ${product.category}
+
+        </div>
+
+        <div class="prices">
+
+          ${product.prices.map((p, index) => `
+
+            <div class="price-row">
+
+              <span>${p[0]}</span>
+
+              <span class="price ${p[1] === cheapest ? 'best' : ''}">
+
+                $${p[1].toFixed(2)}
+
+                ${p[1] === cheapest ? ' ✓' : ''}
+
+              </span>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+        <div class="saving">
+
+          💵 Potential savings: $${savings.toFixed(2)}
+
+        </div>
+
+        <div class="actions">
+
+          <button class="compare" onclick="compareProduct('${product.name}')">
+
+            Compare
+
+          </button>
+
+          <button class="favorite" onclick="favoriteProduct(this)">
+
+            ♡ Save
+
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
+function searchProducts() {
+
+  const search = document
+
+    .getElementById("searchInput")
+
+    .value
+
+    .toLowerCase()
+
+    .trim();
+
+  let filtered = products;
+
+  if (currentCategory !== "All") {
+
+    filtered = filtered.filter(
+
+      p => p.category === currentCategory
+
+    );
+
+  }
+
+  if (search) {
+
+    filtered = filtered.filter(
+
+      p =>
+
+        p.name.toLowerCase().includes(search) ||
+
+        p.category.toLowerCase().includes(search)
+
+    );
+
+  }
+
+  document.getElementById("resultsTitle").textContent =
+
+    search ? `Search Results for "${search}"` : "Popular Money-Saving Finds";
+
+  displayProducts(filtered);
+
+}
+
+function filterCategory(category, button) {
+
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn => {
+
+    btn.classList.remove("active");
+
+  });
+
+  button.classList.add("active");
+
+  searchProducts();
+
+}
+
+function compareProduct(name) {
+
+  const product = products.find(p => p.name === name);
+
+  const cheapest = [...product.prices]
+
+    .sort((a,b) => a[1] - b[1])[0];
+
+  alert(
+
+    product.name +
+
+    "\\n\\nBest example price: " +
+
+    cheapest[0] +
+
+    " — $" +
+
+    cheapest[1].toFixed(2)
+
+  );
+
+}
+
+function favoriteProduct(button) {
+
+  if (button.textContent.includes("♡")) {
+
+    button.textContent = "♥ Saved";
+
+  } else {
+
+    button.textContent = "♡ Save";
+
+  }
+
+}
+
+displayProducts(products);
+
+</script>
+
+</body>
+
+</html>
