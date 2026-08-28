@@ -7,7 +7,9 @@
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="FMMn0KJP-OAFSY168Z64UhxNrJoKqjwB7Ivcjh8ron8" />
+
+<meta name="google-site-verification" content="FMMn0KJP-OAFSY168Z64UhxNrJoKqjwB7Ivcjh8ron8">
+
 <meta name="theme-color" content="#166534">
 
 <title>Money Saving Finder – Compare Prices & Find the Best Deals</title>
@@ -360,36 +362,6 @@ main {
 
 }
 
-.empty {
-
-  background: white;
-
-  border-radius: 18px;
-
-  padding: 35px 20px;
-
-  text-align: center;
-
-  grid-column: 1 / -1;
-
-}
-
-.empty-icon {
-
-  font-size: 42px;
-
-  margin-bottom: 10px;
-
-}
-
-.empty p {
-
-  color: #64748b;
-
-  margin-top: 7px;
-
-}
-
 .info {
 
   margin-top: 25px;
@@ -455,6 +427,64 @@ main {
   font-size: 14px;
 
   margin-bottom: 12px;
+
+}
+
+.guides {
+
+  max-width: 900px;
+
+  margin: 30px auto;
+
+  padding: 25px 16px;
+
+}
+
+.guides h2 {
+
+  color: #166534;
+
+  text-align: center;
+
+  margin-bottom: 10px;
+
+}
+
+.guides p {
+
+  text-align: center;
+
+  color: #64748b;
+
+  margin-bottom: 18px;
+
+}
+
+.guide-links {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+}
+
+.guide-link {
+
+  background: #166534;
+
+  color: white;
+
+  text-decoration: none;
+
+  padding: 14px 16px;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+  font-weight: 700;
 
 }
 
@@ -554,61 +584,37 @@ footer a {
 
   <div class="categories">
 
-    <button
-
-      class="category active"
-
-      onclick="categorySearch('All', this)">
+    <button class="category active" onclick="categorySearch('All', this)">
 
       All
 
     </button>
 
-    <button
-
-      class="category"
-
-      onclick="categorySearch('Electronics', this)">
+    <button class="category" onclick="categorySearch('Electronics', this)">
 
       📱 Electronics
 
     </button>
 
-    <button
-
-      class="category"
-
-      onclick="categorySearch('Home', this)">
+    <button class="category" onclick="categorySearch('Home', this)">
 
       🏠 Home
 
     </button>
 
-    <button
-
-      class="category"
-
-      onclick="categorySearch('Kitchen', this)">
+    <button class="category" onclick="categorySearch('Kitchen', this)">
 
       🍳 Kitchen
 
     </button>
 
-    <button
-
-      class="category"
-
-      onclick="categorySearch('Fitness', this)">
+    <button class="category" onclick="categorySearch('Fitness', this)">
 
       🏋️ Fitness
 
     </button>
 
-    <button
-
-      class="category"
-
-      onclick="categorySearch('Clothing', this)">
+    <button class="category" onclick="categorySearch('Clothing', this)">
 
       👕 Clothing
 
@@ -626,9 +632,7 @@ footer a {
 
     <p id="description">
 
-      Search for a product and we'll give you quick links to compare it
-
-      across major shopping sites.
+      Search for a product and we'll give you quick links to compare it across major shopping sites.
 
     </p>
 
@@ -653,6 +657,38 @@ footer a {
   </div>
 
 </main>
+
+<section class="guides">
+
+  <h2>
+
+    Helpful Money-Saving Guides
+
+  </h2>
+
+  <p>
+
+    Learn simple ways to compare prices and save money when shopping online.
+
+  </p>
+
+  <div class="guide-links">
+
+    <a class="guide-link" href="/cheapest-price.html">
+
+      How to Find the Cheapest Price Online
+
+    </a>
+
+    <a class="guide-link" href="/compare-prices-online.html">
+
+      How to Compare Prices Online Before You Buy
+
+    </a>
+
+  </div>
+
+</section>
 
 <section id="privacy">
 
@@ -726,25 +762,73 @@ const starterProducts = [
 
   {
 
-    name: "Wireless Earbuds",
+    name: "AirPods",
 
     icon: "🎧",
 
     category: "Electronics",
 
-    description: "Compare wireless earbuds and headphones."
+    description: "Compare AirPods and wireless earbuds."
 
   },
 
   {
 
-    name: "Phone Charger",
+    name: "Wireless Headphones",
+
+    icon: "🎧",
+
+    category: "Electronics",
+
+    description: "Compare wireless headphones and earbuds."
+
+  },
+
+  {
+
+    name: "iPhone Charger",
 
     icon: "🔋",
 
     category: "Electronics",
 
-    description: "Find chargers, cables and power accessories."
+    description: "Find iPhone chargers, cables and power accessories."
+
+  },
+
+  {
+
+    name: "USB-C Charger",
+
+    icon: "🔌",
+
+    category: "Electronics",
+
+    description: "Compare USB-C chargers, cables and power adapters."
+
+  },
+
+  {
+
+    name: "Bluetooth Speaker",
+
+    icon: "🔊",
+
+    category: "Electronics",
+
+    description: "Compare Bluetooth speakers and portable audio."
+
+  },
+
+  {
+
+    name: "Apple Watch",
+
+    icon: "⌚",
+
+    category: "Electronics",
+
+    description: "Compare Apple Watch models and accessories."
 
   },
 
@@ -762,18 +846,6 @@ const starterProducts = [
 
   {
 
-    name: "Cookware Set",
-
-    icon: "🍳",
-
-    category: "Kitchen",
-
-    description: "Compare pots, pans and cookware."
-
-  },
-
-  {
-
     name: "Robot Vacuum",
 
     icon: "🤖",
@@ -786,13 +858,13 @@ const starterProducts = [
 
   {
 
-    name: "Floor Lamp",
+    name: "Running Shoes",
 
-    icon: "💡",
+    icon: "👟",
 
-    category: "Home",
+    category: "Clothing",
 
-    description: "Find lamps and home lighting."
+    description: "Compare running shoes and athletic footwear."
 
   },
 
@@ -804,19 +876,7 @@ const starterProducts = [
 
     category: "Fitness",
 
-    description: "Compare weights and fitness equipment."
-
-  },
-
-  {
-
-    name: "Running Shoes",
-
-    icon: "👟",
-
-    category: "Clothing",
-
-    description: "Compare running shoes and athletic footwear."
+    description: "Compare dumbbells, weights and fitness equipment."
 
   }
 
@@ -1040,6 +1100,10 @@ function categorySearch(category, button) {
 
       "Find a better deal";
 
+    document.getElementById("description").textContent =
+
+      "Search for a product and we'll give you quick links to compare it across major shopping sites.";
+
     return;
 
   }
@@ -1082,7 +1146,9 @@ function getIcon(text) {
 
     value.includes("headphone") ||
 
-    value.includes("earbud")
+    value.includes("earbud") ||
+
+    value.includes("airpod")
 
   ) return "🎧";
 
@@ -1134,6 +1200,28 @@ function getIcon(text) {
 
   ) return "💻";
 
+  if (
+
+    value.includes("speaker") ||
+
+    value.includes("bluetooth")
+
+  ) return "🔊";
+
+  if (
+
+    value.includes("watch")
+
+  ) return "⌚";
+
+  if (
+
+    value.includes("charger") ||
+
+    value.includes("cable")
+
+  ) return "🔌";
+
   return "🛍️";
 
 }
@@ -1151,49 +1239,7 @@ function escapeHtml(text) {
 displayStarterProducts();
 
 </script>
-displayStarterProducts();
-
-</script>
-
-<section style="max-width:900px;margin:30px auto;padding:25px 16px;">
-
-  <h2 style="color:#166534;text-align:center;margin-bottom:10px;">
-
-    Helpful Money-Saving Guides
-
-  </h2>
-
-  <p style="text-align:center;color:#64748b;margin-bottom:18px;">
-
-    Learn simple ways to compare prices and save money when shopping online.
-
-  </p>
-
-  <div style="display:flex;flex-direction:column;gap:10px;">
-
-    <a href="/cheapest-price.html"
-
-       style="background:#166534;color:white;text-decoration:none;padding:14px 16px;border-radius:10px;text-align:center;font-weight:700;">
-
-      How to Find the Cheapest Price Online
-
-    </a>
-
-    <a href="/compare-prices-online.html"
-
-       style="background:#166534;color:white;text-decoration:none;padding:14px 16px;border-radius:10px;text-align:center;font-weight:700;">
-
-      How to Compare Prices Online Before You Buy
-
-    </a>
-
-  </div>
-
-</section>
 
 </body>
 
-</html>
-</body>
-
-</html>   
+</html>  
